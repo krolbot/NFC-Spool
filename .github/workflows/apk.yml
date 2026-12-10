@@ -56,8 +56,10 @@ jobs:
           tools = max(glob.glob(os.environ['ANDROID_HOME'] + '/build-tools/*'), key=lambda p: tuple(int(x) for x in Path(p).name.split('.') if x.isdigit()))
           source = Path('build/app/outputs/flutter-apk/app-release.apk')
           signature = subprocess.check_output([tools + '/apksigner', 'verify', '--verbose', '--print-certs', str(source)], text=True)
+          print(signature, flush=True)
           expected = '1f71687617118ec112b1570bf71d8dc39e78a9d2c9f4dd13f098678897ce2425'
-          assert f'Signer #1 certificate SHA-256 digest: {expected}' in signature
+          match = re.search(r'Signer #1 certificate SHA-256 digest:\s*([0-9a-fA-F:]+)', signature)
+          assert match and match.group(1).replace(':', '').lower() == expected, 'Unexpected APK signing certificate'
           subprocess.run([tools + '/zipalign', '-c', '-P', '16', '4', str(source)], check=True)
           metadata = subprocess.check_output([tools + '/aapt', 'dump', 'badging', str(source)], text=True)
           assert "name='io.github.krolbot.nfcspool'" in metadata
@@ -74,6 +76,14 @@ jobs:
           print(json.dumps(report, indent=2))
           print(signature)
           PY
+      - name: Preserve candidate if verification fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unverified-apk-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Remove temporary signing files
         if: always()
         run: rm -f android/key.properties android/app/release.p12
