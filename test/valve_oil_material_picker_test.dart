@@ -43,7 +43,13 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Bambu PLA'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('valve-oil-material-QFL30')),
+        matching: find.text('Bambu PLA'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Anycubic ABS'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('valve-oil-material-QFL30')));
