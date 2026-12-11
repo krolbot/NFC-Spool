@@ -8,6 +8,7 @@ import 'data/records/record_repository.dart';
 import 'data/snapmaker/snapmaker_settings.dart';
 import 'services/snapmaker_status_service.dart';
 import 'ui/home/home_page.dart';
+import 'ui/widgets/vo_design.dart';
 
 class NfcSpoolApp extends StatelessWidget {
   const NfcSpoolApp({super.key});
@@ -30,10 +31,8 @@ class NfcSpoolApp extends StatelessWidget {
       child: MaterialApp(
         title: 'VO Spool',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        ),
+        theme: VoDesign.theme,
+        themeMode: ThemeMode.dark,
         home: const HomePage(),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -50,6 +51,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('VO Spool'), findsWidgets);
+    final theme = tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
+    expect(theme.brightness, Brightness.dark);
+    expect(theme.textTheme.bodyMedium!.fontFamily, 'Montserrat');
+    expect(theme.colorScheme.primary, const Color(0xFFF2B05A));
     expect(find.text('Как пользоваться'), findsOneWidget);
     expect(find.text('NFC'), findsWidgets);
     expect(find.text('Метка'), findsOneWidget);
