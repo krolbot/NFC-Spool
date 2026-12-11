@@ -24,7 +24,7 @@ void main() {
           if (call.method == 'getAll') {
             return {
               'appName': 'VO Spool',
-              'packageName': 'io.github.krolbot.nfcspool',
+              'packageName': 'io.github.krolbot.vospool',
               'version': '0.1.0',
               'buildNumber': '1',
               'buildSignature': '',

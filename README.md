@@ -10,7 +10,7 @@ Creality, Elegoo, Generic, HATCHBOX, Overture, Polymaker и QIDI — это ве
 
 [Скачать APK этого форка](https://github.com/krolbot/Valve-Oil-Spool/releases/latest).
 Приложение устанавливается отдельно от оригинала как **VO Spool**
-(`io.github.krolbot.nfcspool`) и подписано собственным постоянным ключом.
+(`io.github.krolbot.vospool`) и подписано собственным постоянным ключом.
 Для расширенного каталога нужен принтер с Valve Oil; принятие этих записей
 заводской прошивкой не гарантируется. Старый режим QIDI сохранён отдельно.
 Поддержка MIFARE Classic зависит от NFC-модуля телефона.

@@ -365,9 +365,9 @@ void mockPackageInfo() {
         const MethodChannel('dev.fluttercommunity.plus/package_info'),
         (call) async => {
           'appName': 'VO Spool',
-          'packageName': 'io.github.krolbot.nfcspool',
-          'version': '0.2.0',
-          'buildNumber': '4',
+          'packageName': 'io.github.krolbot.vospool',
+          'version': '0.2.1',
+          'buildNumber': '5',
           'buildSignature': '',
         },
       );

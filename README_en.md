@@ -10,7 +10,7 @@ the complete pinned Valve Oil catalog, not every brand on the market.
 
 [Download this fork's APK](https://github.com/krolbot/Valve-Oil-Spool/releases/latest).
 Installs alongside the original as **VO Spool**
-(`io.github.krolbot.nfcspool`), signed with its own persistent release key.
+(`io.github.krolbot.vospool`), signed with its own persistent release key.
 The extended catalog requires Valve Oil; stock printer firmware acceptance
 is not guaranteed. Legacy QIDI remains a separate mode. MIFARE Classic
 support depends on the phone's NFC hardware.
