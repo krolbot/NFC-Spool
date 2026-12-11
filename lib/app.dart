@@ -28,7 +28,7 @@ class NfcSpoolApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => SnapmakerStatusService()),
       ],
       child: MaterialApp(
-        title: 'NFC/Spool',
+        title: 'VO Spool',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,

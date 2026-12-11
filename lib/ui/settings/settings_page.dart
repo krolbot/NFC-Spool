@@ -152,7 +152,7 @@ class _SettingsPageState extends State<SettingsPage> {
           future: _versionFuture,
           builder: (context, snapshot) {
             final version = snapshot.data ?? '0.1.0';
-            return LText('NFC/Spool · $version');
+            return LText('VO Spool · $version');
           },
         ),
         const SizedBox(height: 4),
@@ -163,14 +163,14 @@ class _SettingsPageState extends State<SettingsPage> {
             alignment: Alignment.centerLeft,
           ),
           icon: const Icon(Icons.open_in_new, size: 16),
-          label: const LText('https://github.com/kompumaster/NFC-Spool'),
+          label: const LText('https://github.com/krolbot/Valve-Oil-Spool'),
         ),
       ],
     );
   }
 
   Future<void> _openRepository() async {
-    final uri = Uri.parse('https://github.com/kompumaster/NFC-Spool');
+    final uri = Uri.parse('https://github.com/krolbot/Valve-Oil-Spool');
     try {
       final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!opened && mounted) {

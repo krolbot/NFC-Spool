@@ -22,8 +22,8 @@ void main() {
         .setMockMethodCallHandler(packageInfoChannel, (call) async {
           if (call.method == 'getAll') {
             return {
-              'appName': 'NFC/Spool',
-              'packageName': 'io.github.kompumaster.nfcspool',
+              'appName': 'VO Spool',
+              'packageName': 'io.github.krolbot.nfcspool',
               'version': '0.1.0',
               'buildNumber': '1',
               'buildSignature': '',
@@ -49,7 +49,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('NFC/Spool'), findsWidgets);
+    expect(find.text('VO Spool'), findsWidgets);
     expect(find.text('Как пользоваться'), findsOneWidget);
     expect(find.text('NFC'), findsWidgets);
     expect(find.text('Метка'), findsOneWidget);

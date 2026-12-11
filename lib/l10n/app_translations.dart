@@ -72,7 +72,7 @@ class AppTranslations {
     'Для принтеров с Valve Oil.': 'For printers running Valve Oil.',
     'Для стандартных меток QIDI с индексами материалов.': 'For standard QIDI tags with indexed materials.',
     'Приложите MIFARE Classic 1K к телефону.': 'Hold a MIFARE Classic 1K tag against the phone.',
-    'NFC/Spool': 'NFC/Spool',
+    'VO Spool': 'VO Spool',
     'NFC': 'NFC',
     'Проверить NFC': 'Check NFC',
     'NFC доступен': 'NFC is available',

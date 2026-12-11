@@ -121,11 +121,12 @@ jobs:
           subprocess.run([tools + '/zipalign', '-c', '-P', '16', '4', str(source)], check=True)
           metadata = subprocess.check_output([tools + '/aapt', 'dump', 'badging', str(source)], text=True)
           assert "name='io.github.krolbot.nfcspool'" in metadata
+          assert "application-label:'VO Spool'" in metadata
           assert "versionName='0.2.0'" in metadata and "versionCode='4'" in metadata
           for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
               assert abi in metadata
           Path('dist').mkdir()
-          target = Path('dist/NFC-Spool-VO-0.2.0.apk')
+          target = Path('dist/VO-Spool-0.2.0.apk')
           shutil.copyfile(source, target)
           digest = hashlib.sha256(target.read_bytes()).hexdigest()
           Path('dist/SHA256SUMS').write_text(f'{digest}  {target.name}\n')
@@ -147,7 +148,7 @@ jobs:
         run: rm -f android/key.properties android/app/release.p12
       - uses: actions/upload-artifact@v4
         with:
-          name: NFC-Spool-VO-${{ github.sha }}
+          name: VO-Spool-${{ github.sha }}
           path: dist/
           if-no-files-found: error
           retention-days: 30

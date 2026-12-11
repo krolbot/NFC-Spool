@@ -72,7 +72,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       canPop: false,
       onPopInvokedWithResult: _onPopInvoked,
       child: Scaffold(
-        appBar: AppBar(title: const LText('NFC/Spool')),
+        appBar: AppBar(title: const LText('VO Spool')),
         body: IndexedStack(
           index: index,
           children: const [NfcPage(), TagPage(), RecordsPage(), SettingsPage()],
